@@ -1,0 +1,15 @@
+{
+  "rto_minutes": 60,
+  "rpo_minutes": 15,
+  "replication_lag_minutes": 18,
+  "steps": [
+    {"name": "declare", "minutes": 5, "depends_on": [], "owner": "incident-commander"},
+    {"name": "freeze-app", "minutes": 5, "depends_on": ["declare"], "owner": "app-oncall"},
+    {"name": "promote-db", "minutes": 20, "depends_on": ["declare"], "owner": "dba-oncall"},
+    {"name": "verify-db", "minutes": 10, "depends_on": ["promote-db"], "owner": "dba-oncall"},
+    {"name": "start-app", "minutes": 10, "depends_on": ["freeze-app", "verify-db"], "owner": "app-oncall"},
+    {"name": "smoke-tests", "minutes": 15, "depends_on": ["start-app"], "owner": "qa-oncall"},
+    {"name": "dns-switch", "minutes": 5, "depends_on": ["smoke-tests"]},
+    {"name": "notify", "minutes": 0, "depends_on": ["declare"], "owner": "comms"}
+  ]
+}
